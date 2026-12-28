@@ -1,0 +1,273 @@
+:root {
+  --night: #1e2421;
+  --bark: #cfcbc1;
+  --latex: #f8f5ec;
+  --rust: #a35236;
+  --rust-lit: #d07a55;
+
+  /* พื้นและหมึกเปลี่ยนตามเวลาที่เดิน (ตั้งค่าโดย lib/walk.js) */
+  --ground: var(--night);
+  --ink: var(--latex);
+  --quiet: color-mix(in srgb, var(--ink) 74%, var(--ground));
+  --hair: color-mix(in srgb, var(--ink) 34%, var(--ground));
+  --cut: var(--rust-lit);
+
+  --display: 'Chonburi', 'Anuphan Variable', serif;
+  --body: 'Anuphan Variable', 'Leelawadee UI', sans-serif;
+  --mono: 'IBM Plex Mono', 'Anuphan Variable', monospace;
+
+  /* กริดตามระยะปลูก: 3 หน่วยในแถว 7 หน่วยระหว่างแถว */
+  --u: calc(100vw / 60);
+  --tree: calc(var(--u) * 3);
+  --row: calc(var(--u) * 7);
+
+  color-scheme: dark;
+}
+.is-day {
+  --cut: var(--rust);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+html {
+  background: var(--ground);
+  scrollbar-color: var(--hair) var(--ground);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+html.is-locked {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.125rem/1.7 var(--body);
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+h2:focus {
+  outline: none;
+}
+p,
+figure,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+time,
+code,
+kbd {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+img,
+svg {
+  display: block;
+}
+.phrase {
+  white-space: nowrap;
+}
+.quiet {
+  color: var(--quiet);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+/* ---------- ทางเดิน ---------- */
+.exhibit {
+  position: relative;
+}
+.grove {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100svh;
+}
+.exhibit-view,
+.exhibit-track {
+  position: relative;
+}
+.exhibit-view {
+  overflow-x: clip;
+}
+.only-walk {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .exhibit-view {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+  }
+  .exhibit-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+  }
+  .exhibit-track > * {
+    flex: none;
+    height: 100%;
+  }
+  .only-walk {
+    display: inline;
+  }
+  .only-scroll {
+    display: none;
+  }
+}
+
+/* ---------- สถานีที่ยังไม่เปิด ---------- */
+.stub {
+  display: flex;
+  align-items: flex-end;
+  min-height: 62svh;
+  padding: var(--row) 1.25rem 3rem;
+}
+.stub-sign {
+  border-left: 1px solid var(--hair);
+  padding: 0.5rem 1.5rem;
+  background: var(--ground);
+}
+.stub h2 {
+  font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+}
+.stub p {
+  color: var(--quiet);
+}
+.stub time {
+  color: var(--ink);
+  margin-right: 0.75em;
+}
+@media (min-width: 900px) {
+  .stub {
+    width: calc(var(--u) * 42);
+    padding: 0 var(--tree) 14vh;
+  }
+}
+
+/* ---------- ลายเส้นลำต้น ---------- */
+.trunk path {
+  fill: none;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.trunk .trunk-body {
+  stroke: none;
+}
+.trunk-ink {
+  --line: var(--night);
+  --flesh: var(--rust);
+}
+.trunk-night {
+  --line: var(--bark);
+  --flesh: var(--rust-lit);
+}
+.trunk-ink .trunk-body {
+  fill: var(--bark);
+}
+.trunk-night .trunk-body {
+  fill: var(--night);
+}
+.trunk-outline {
+  stroke: var(--line);
+}
+.trunk-frame {
+  stroke: var(--line);
+  opacity: 0.75;
+}
+.trunk-bark {
+  stroke: var(--line);
+  opacity: 0.55;
+}
+.trunk-shade {
+  stroke: var(--line);
+  opacity: 0.5;
+}
+.trunk-ribs {
+  stroke: var(--line);
+  opacity: 0.42;
+}
+.trunk-cut path,
+.part .cut-flesh,
+.cut-milk {
+  vector-effect: none;
+}
+.trunk .cut-flesh,
+.trunk-cut .cut-flesh {
+  fill: var(--flesh);
+  stroke: none;
+}
+.trunk .cut-milk,
+.cut-milk {
+  fill: none;
+  stroke: var(--latex);
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+/* ---------- ภาพ และกรอบของภาพที่ยังไม่มี ---------- */
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-missing {
+  background: var(--bark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.file-tag {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.7rem 0.9rem;
+  background: var(--bark);
+  color: var(--night);
+  border: 1px solid var(--night);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.file-tag code {
+  font-size: 0.875rem;
+}

@@ -1,0 +1,184 @@
+/* ---------- แผนผังสวน ---------- */
+.garden {
+  position: fixed;
+  z-index: 20;
+  color: var(--ink);
+}
+.garden-map {
+  display: none;
+}
+.garden .tree {
+  fill: var(--quiet);
+}
+.garden .tree-room {
+  fill: var(--ground);
+  stroke: var(--ink);
+}
+.garden .walker {
+  fill: var(--cut);
+}
+
+/* จอแคบ: แถบเวลาบาง ๆ ด้านบน */
+.garden {
+  inset: 0 0 auto;
+  background: var(--ground);
+  border-bottom: 1px solid var(--hair);
+}
+.garden-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+}
+.garden-bar time {
+  font-size: 0.875rem;
+}
+.garden-line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--hair);
+}
+.garden-line i {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--quiet);
+}
+.garden-line i.room {
+  top: -6px;
+  height: 13px;
+  background: var(--ink);
+}
+.garden-line b {
+  position: absolute;
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--cut);
+}
+
+@media (min-width: 900px) {
+  .garden {
+    inset: 1.5rem 1.5rem auto auto;
+    border: 1px solid var(--hair);
+    padding: 0.75rem 0.85rem 0.85rem;
+  }
+  .garden-bar {
+    display: none;
+  }
+  .garden-map {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .garden-map time {
+    font-size: 1.375rem;
+    line-height: 1.3;
+  }
+}
+
+/* ---------- ไม้บรรทัดเวลา ---------- */
+.ruler {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--ground);
+  border-top: 1px solid var(--hair);
+}
+.ruler-scale {
+  position: relative;
+  height: 6.5rem;
+  margin: 0 3.4rem 0 1.25rem;
+}
+.ruler-ticks i {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--hair);
+}
+.ruler-ticks i.hour {
+  height: 15px;
+  background: var(--quiet);
+}
+.ruler-here {
+  position: absolute;
+  top: -1px;
+  width: 3px;
+  height: 26px;
+  margin-left: -1px;
+  background: var(--cut);
+}
+.ruler li {
+  position: absolute;
+  top: 0;
+}
+.ruler button {
+  display: grid;
+  align-content: start;
+  min-width: 2.75rem;
+  padding: 1.35rem 0 0.4rem 0.45rem;
+  text-align: left;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.ruler time {
+  font-size: 0.8125rem;
+}
+.ruler button span {
+  font-size: 0.8125rem;
+  color: var(--quiet);
+}
+.ruler button:hover span,
+.ruler button:focus-visible span {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.ruler button:focus-visible {
+  outline-offset: -2px;
+}
+/* 06:00 กับ 07:00 ห่างกันชั่วโมงเดียว จอแคบจึงวางสลับสองชั้น */
+@media (max-width: 1199px) {
+  .ruler li:nth-child(even) button {
+    padding-top: 3.6rem;
+  }
+  .ruler li:nth-child(even)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 4.1rem;
+    background: var(--hair);
+  }
+  /* 06:00 เขียนชิดซ้ายของขีด ไม่ให้เส้นของ 07:00 ตัดผ่านตัวหนังสือ */
+  .ruler li:nth-child(5) button {
+    padding: 1.35rem 0.45rem 0.4rem 0;
+    text-align: right;
+    transform: translateX(-100%);
+  }
+  .ruler li:nth-child(5) {
+    z-index: 1;
+  }
+  .ruler li:nth-child(5) :is(time, button span) {
+    background: var(--ground);
+  }
+}
+@media (min-width: 900px) {
+  .ruler-scale {
+    margin: 0 calc(var(--tree) + 2rem) 0 var(--tree);
+  }
+  .ruler time,
+  .ruler button span {
+    font-size: 0.9375rem;
+  }
+}
+@media (min-width: 1200px) {
+  .ruler-scale {
+    height: 5.25rem;
+  }
+}

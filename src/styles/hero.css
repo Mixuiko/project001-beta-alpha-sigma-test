@@ -1,0 +1,140 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 40rem;
+  overflow: clip;
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-tree {
+  position: absolute;
+  top: 0;
+  right: max(-13vw, -3.25rem);
+  height: 100%;
+}
+.hero-tree svg {
+  height: 100%;
+  width: auto;
+}
+.hero-tree .trunk-night {
+  --line: color-mix(in srgb, var(--bark) 62%, var(--night));
+}
+.hero-tree .file-tag {
+  position: absolute;
+  right: 4rem;
+  bottom: 7.4rem;
+  max-width: 9.3rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.8125rem;
+}
+.hero-tree .file-tag code {
+  font-size: 0.75rem;
+}
+
+/* เส้นสัมผัสของรอยกรีด: แสดงว่าชื่อเรื่องเอียงเท่ารอยจริง */
+.hero-tangent {
+  position: absolute;
+  left: 50%;
+  pointer-events: none;
+}
+.hero-tangent i {
+  position: absolute;
+  height: 1px;
+  background: var(--bark);
+}
+.hero-tangent .slope {
+  width: 300vmax;
+  left: -150vmax;
+  transform: rotate(var(--cut-angle));
+  opacity: 0.45;
+}
+
+.hero-place {
+  position: absolute;
+  top: 3.4rem;
+  left: 1.25rem;
+  display: grid;
+  justify-items: start;
+  font: 400 0.875rem/1.6 var(--mono);
+}
+
+.hero-title {
+  position: absolute;
+  left: 1.25rem;
+  top: 5.6rem;
+  font-size: 25vw;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: skewY(var(--cut-angle));
+  transform-origin: 0 0;
+}
+.hero-title span {
+  display: block;
+}
+
+.hero-lead {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 7.9rem;
+  width: 11rem;
+  line-height: 1.6;
+  background: var(--ground);
+  box-shadow: 0 0 0 0.5rem var(--ground);
+}
+.hero-place span {
+  background: var(--ground);
+}
+.hero-what {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  margin-bottom: 0.6rem;
+}
+.hero-how {
+  margin-top: 0.8rem;
+  font-size: 0.9375rem;
+  color: var(--quiet);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    width: 100vw;
+    min-height: 35rem;
+  }
+  .hero-tree {
+    right: calc(var(--u) * 5);
+  }
+  .hero-tree .file-tag {
+    left: 14%;
+    right: auto;
+    bottom: 7.2rem;
+    max-width: none;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.875rem;
+  }
+  .hero-place {
+    top: 1.5rem;
+    left: var(--tree);
+  }
+  .hero-title {
+    left: calc(var(--tree) - 0.04em);
+    top: 9svh;
+    /* กว้าง 3.6em ต้องจบก่อนถึงต้นหน้า */
+    font-size: min(26svh, calc((100vw - 51svh - var(--u) * 9.5) / 3.6));
+  }
+  .hero-lead {
+    left: var(--tree);
+    bottom: 9rem;
+    width: 21rem;
+  }
+  .hero-what {
+    font-size: 1.875rem;
+  }
+}
